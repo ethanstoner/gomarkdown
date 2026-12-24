@@ -1381,6 +1381,15 @@ what happens here
 
 </div>
 `,
+
+	"A fact[^1] (see below).\n\n[^1]: Note\n",
+	"<p>A fact<sup class=\"footnote-ref\" id=\"fnref:1\"><a href=\"#fn:1\">1</a></sup> (see below).</p>\n\n<div class=\"footnotes\">\n\n<hr />\n\n<ol>\n<li id=\"fn:1\">Note</li>\n</ol>\n\n</div>\n",
+
+	"A fact^[note](aside).\n",
+	"<p>A fact<sup class=\"footnote-ref\" id=\"fnref:note\"><a href=\"#fn:note\">1</a></sup>(aside).</p>\n\n<div class=\"footnotes\">\n\n<hr />\n\n<ol>\n<li id=\"fn:note\">note</li>\n</ol>\n\n</div>\n",
+
+	"A fact^[note] [text](/url) and^[more][ref].\n\n[ref]: /ref\n",
+	"<p>A fact<sup class=\"footnote-ref\" id=\"fnref:note\"><a href=\"#fn:note\">1</a></sup> <a href=\"/url\">text</a> and<sup class=\"footnote-ref\" id=\"fnref:more\"><a href=\"#fn:more\">2</a></sup><a href=\"/ref\">ref</a>.</p>\n\n<div class=\"footnotes\">\n\n<hr />\n\n<ol>\n<li id=\"fn:note\">note</li>\n\n<li id=\"fn:more\">more</li>\n</ol>\n\n</div>\n",
 }
 
 // A footnote from ReferenceOverride is a new reference for each use, and

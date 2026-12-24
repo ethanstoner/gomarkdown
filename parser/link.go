@@ -18,10 +18,7 @@ const (
 	linkCitation
 )
 
-func isReferenceStyleLink(data []byte, pos int, t linkType) bool {
-	if t == linkDeferredFootnote {
-		return false
-	}
+func isReferenceStyleLink(data []byte, pos int) bool {
 	return pos < len(data)-1 && data[pos] == '[' && data[pos+1] != '^'
 }
 
@@ -109,9 +106,12 @@ func link(p *Parser, data []byte, offset int) (int, ast.Node) {
 	// (this is much more lax than original markdown syntax)
 	i = textutil.SkipWhile(data, i, IsSpace)
 
+	// a ( or [ after a footnote is text, not a destination or a label
+	isFootnote := t == linkInlineFootnote || t == linkDeferredFootnote
+
 	// inline style link
 	switch {
-	case textutil.ByteAt(data, i, '('):
+	case !isFootnote && textutil.ByteAt(data, i, '('):
 		var ok bool
 		i, link, title, ok = parseInlineLink(p, data, i)
 		if !ok {
@@ -119,7 +119,7 @@ func link(p *Parser, data []byte, offset int) (int, ast.Node) {
 		}
 
 	// reference style link
-	case isReferenceStyleLink(data, i, t):
+	case !isFootnote && isReferenceStyleLink(data, i):
 		var id []byte
 		altContentConsidered := false
 
