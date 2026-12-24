@@ -1795,6 +1795,18 @@ func TestInlineMath(t *testing.T) {
 		"$a_b$",
 		`<p><span class="math inline">\(a_b\)</span></p>
 `,
+		// an escaped $ doesn't end the math
+		`apples for $12, or \$10`,
+		"<p>apples for $12, or $10</p>\n",
+		`$x = \$5$ and $y$`,
+		`<p><span class="math inline">\(x = \$5\)</span> and <span class="math inline">\(y\)</span></p>
+`,
+		// the backslash is escaped, not the $
+		`$a \\$ b`,
+		`<p><span class="math inline">\(a \\\)</span> b</p>
+`,
+		`$$x = 5\$$$`,
+		`<p><span class="math display">\[x = 5\$\]</span></p>`,
 	}, TestParams{Flags: html.SkipHTML, extensions: parser.CommonExtensions})
 }
 

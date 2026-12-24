@@ -119,13 +119,16 @@ func (p *Parser) blockMath(data []byte) int {
 		return 0
 	}
 
-	// find next $$
+	// find next $$, other than one that starts with an escaped $
 	var end int
 	for end = 2; end+1 < len(data) && (data[end] != '$' || data[end+1] != '$'); end++ {
+		if data[end] == '\\' {
+			end++
+		}
 	}
 
 	// no matching $$
-	if end+1 == len(data) {
+	if end+1 >= len(data) {
 		return 0
 	}
 
